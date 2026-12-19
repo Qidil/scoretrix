@@ -27,7 +27,7 @@ scoretrix menjawab semua masalah itu dengan menghadirkan aplikasi desktop dual-w
 
 - **Control Panel Layout 2 Kolom**: kolom kiri **Operator** (TIM, SKOR, TIMER) selalu tampil, kolom kanan berganti antar tab **Soal**, **Tampilan**, **Histori**. Tiap kolom punya scroll sendiri.
 - **Manajemen Tim**: tambah tim, hapus tim dengan konfirmasi, daftar tim tampil real-time di kedua window.
-- **Skor Real-time**: tambah dan kurang skor dengan animasi pop-up (+/-) di Display. Skor tidak bisa turun di bawah nol.
+- **Skor Real-time**: tambah dan kurang skor dengan animasi pop-up (+/-) di Display. Skor bisa turun melewati 0 menjadi negatif.
 - **Feedback Jawaban**: tombol BENAR dan SALAH memicu overlay hijau/merah fullscreen di Display dengan SVG centang atau X putih, plus suara benar/salah.
 - **Timer Countdown**: start, pause, resume, reset, dengan suara tick tiap detik dan animasi pulse.
 

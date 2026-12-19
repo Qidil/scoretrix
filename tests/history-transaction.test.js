@@ -150,6 +150,15 @@ async function main() {
   assert.equal((await get('SELECT COUNT(*) AS count FROM history')).count, 1)
   assert.equal(fs.readdirSync(archiveDir).length, 0)
 
+  await withHistoryTransaction(db, (finish) => {
+    db.run('UPDATE teams SET score = score - ? WHERE id = 1', [20], (err) => {
+      if (err) return finish(err)
+      db.run("INSERT INTO history (action, team_id, team_name, value) VALUES ('minus', 1, 'Tim', 20)", (historyError) => finish(historyError))
+    })
+  })
+  assert.equal((await get('SELECT score FROM teams WHERE id = 1')).score, -11)
+  assert.equal((await get("SELECT value FROM history WHERE action = 'minus'")).value, 20)
+
   console.log('PASS: history transactions, archive/reset, CSV escaping, and selected permanent deletion')
 }
 

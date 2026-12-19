@@ -158,7 +158,6 @@ ipcMain.on('update-team-score', (event, { teamId, value, type }) => {
   withHistoryTransaction(db, (finish) => {
     db.get('SELECT name, score FROM teams WHERE id = ?', [teamId], (err, team) => {
       if (err || !team) return finish(err || new Error('team not found'))
-      if (type === 'minus' && team.score - value < 0) return finish(new Error('Skor tidak boleh negatif'))
       db.run('UPDATE teams SET score = score ' + operation + ' ? WHERE id = ?', [value, teamId], (updateError) => {
         if (updateError) return finish(updateError)
         db.run('INSERT INTO history (action, team_id, team_name, value) VALUES (?, ?, ?, ?)', [type, teamId, team.name, value], (historyError) => {
@@ -179,7 +178,7 @@ ipcMain.on('update-team-score', (event, { teamId, value, type }) => {
     })
   }).catch((err) => {
     console.error('Error updating score or recording history:', err.message)
-    if (controlWindow) controlWindow.webContents.send('operation-error', err.message === 'Skor tidak boleh negatif' ? err.message : 'Gagal mengubah skor atau mencatat riwayat: ' + err.message)
+    if (controlWindow) controlWindow.webContents.send('operation-error', 'Gagal mengubah skor atau mencatat riwayat: ' + err.message)
   })
 })
 
